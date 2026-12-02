@@ -836,6 +836,51 @@ select,input[type=number],input[type=text],textarea{border-radius:12px;border-co
 .ask .bub.cl{background:#EEF7EC}
 .exmq{border-left-color:#2EB82E;background:#F3FAF2;border-radius:0 12px 12px 0;padding:8px 12px}
 .exaskb .ico:last-child{background:none;padding:0;width:16px;height:16px;color:#5A8060}
+/* Fasih natija kartasi (28.11) — tasdiqlangan maket: maket/fasih/karta.py */
+.fs{display:flex;flex-direction:column;gap:10px}
+.fs-hd{background:linear-gradient(135deg,#1F7A2C,#0D3A1A);color:#fff;border-radius:16px;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;box-shadow:var(--shadow)}
+.fs-hd .t{font-weight:800;font-size:17px}
+.fs-hd .s{font-size:12px;opacity:.85}
+.fs-hd>.ico{width:28px;height:28px;color:#6AEF5A;margin:0}
+.fs-ball{font-weight:800;font-size:30px;color:#6AEF5A;line-height:1;white-space:nowrap}
+.fs-ball small{font-size:14px;color:#fff;opacity:.8}
+.fs-card,.fs-cmp,.fs-more{background:#fff;border:1px solid #CFE5CC;border-radius:16px;padding:12px 14px;box-shadow:0 2px 8px rgba(13,58,26,.06)}
+.fs .lb{font-size:12px;font-weight:800;color:#3A6040;letter-spacing:.3px;text-transform:uppercase;margin-bottom:6px}
+.fs-tr{font-family:var(--f-ar);font-size:23px;line-height:1.9;direction:rtl;text-align:right}
+.fs-err{text-decoration:underline wavy #D93025;text-decoration-thickness:2px;text-underline-offset:6px;color:#B3261E}
+.fs-err sup{font-family:var(--f-ui);font-size:11px;background:#D93025;color:#fff;border-radius:8px;padding:0 5px;margin-right:2px}
+.fs-xk{display:flex;gap:10px;padding:8px 0;border-top:1px dashed #DCEBD9}
+.fs-xk .n{flex:none;width:24px;height:24px;border-radius:12px;background:#D93025;color:#fff;font-weight:800;font-size:13px;display:grid;place-items:center}
+.fs-xk .b{flex:1;min-width:0}
+.fs-pair{font-family:var(--f-ar);font-size:21px;line-height:1.5;direction:rtl;text-align:right}
+.fs-pair .old{color:#B3261E;text-decoration:line-through}
+.fs-pair .new{color:#1A6A2A;font-weight:700}
+.fs-pair .arr{color:#5A8060;margin:0 6px;font-family:var(--f-ui);font-size:15px}
+.fs-why{font-size:13px;color:#3A6040;line-height:1.45;margin-top:2px}
+.fs-why .ar,.fs-tip .ar,.fs-ib .ar{font-size:1.2em}
+.fs-k{display:grid;grid-template-columns:90px 1fr 18px;align-items:center;gap:8px;font-size:13px;margin:4px 0}
+.fs-k i{display:block;height:7px;border-radius:4px;background:linear-gradient(90deg,#6AEF5A,#2EB82E)}
+.fs-k b{text-align:right}
+.fs-tip{background:#EAF7E7;border-left:5px solid #2EB82E;border-radius:10px;padding:10px 12px;font-size:14px;line-height:1.45}
+.fs-cmp b{display:block;font-size:22px;font-weight:800;color:#1A6A2A}
+.fs-cmp b small{font-size:13px;color:#3A6040;font-weight:700;margin-left:6px}
+.fs-cmp span{font-size:13px;color:#3A6040}
+.fs-fix{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;justify-content:flex-end}
+.fs-fix .ar{background:#E3F4E0;color:#1A6A2A;border-radius:10px;padding:0 10px;font-weight:700}
+.fs-more{padding:0 14px}
+.fs-more summary{cursor:pointer;padding:12px 0;font-weight:700;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.fs-more summary::-webkit-details-marker{display:none}
+.fs-more summary .ico{width:18px;height:18px;margin:0;color:#5A8060;transition:transform .2s}
+.fs-more[open] summary .ico{transform:rotate(90deg)}
+.fs-more[open]{padding-bottom:12px}
+.fs-nm{font-family:var(--f-ar);font-size:21px;line-height:1.9;direction:rtl;text-align:right;padding:8px 0;border-top:1px dashed #DCEBD9}
+.fs-ib{margin:0;padding-left:18px;font-size:14px;line-height:1.6}
+.fs-ol{margin:0;padding-left:20px;font-size:14px;line-height:1.6}
+.fs-act .btn{flex:1 1 0;min-height:48px}
+.fs-ft{text-align:center;font-size:12px;color:#5A8060;margin:0}
+.fs-hi{display:grid;grid-template-columns:auto 1fr auto;gap:2px 10px;align-items:baseline;padding:7px 0;border-top:1px dashed #DCEBD9;font-size:13px;color:#3A6040}
+.fs-hi b{color:#1A6A2A}
+.fs-hi small.fs-pair{grid-column:1/-1;font-size:17px;line-height:1.4}
 </style>
 </head>
 <body>
@@ -3135,7 +3180,7 @@ const SEKGO = {
   gram:[['Xatolarim', () => drillWrong(20, null)], ['Zaif mavzular (20)', () => SEKX.gram()], ['Mavzu tanlab test', () => navTo('quiz')], ['Qoidalar', () => navTo('rules')]],
   read:[['O‘qish taymeri', () => SEKX.read()], ['O‘qish matni', () => navTo('read')], ['Lug‘at', () => navTo('vocab')]],
   lis:[['Navbatdagi to‘plam', () => SEKX.lis()], ['Hamma to‘plamlar', () => navTo('listen')], ['Maqol kartalari', () => navTo('vocab')]],
-  speak:[['Gapirish: 6 savol', () => SEKX.speak()], ['Erkin suhbat', () => spOpen(todayIdx(), 'chat')]],
+  speak:[['Gapirish: 6 savol', () => SEKX.speak()], ['Erkin suhbat', () => spOpen(todayIdx(), 'chat')], ['Fasih: ovozli tahlil', () => setView('fasih')]],
   write:[['Yozish', () => SEKX.write()], ['Terish testi', () => navTo('typing')]]
 };
 function hkAdd(d, L){
@@ -3290,6 +3335,89 @@ function renderExRoom(){
   $('#exBack').onclick = () => setView('ekspert');
   exBind(); feedSeen(e.sek);
 }
+/* ---------- Fasih (28.11): ovozli gapirish tahlili — Telegram bot; natija kartasi (kv «fasih») faqat mini ilovada ---------- */
+const FSK5 = [['ravonlik', 'Ravonlik'], ['grammatika', 'Grammatika'], ['lugat', 'Lug‘at'], ['talaffuz', 'Talaffuz'], ['mazmun', 'Mazmun']];
+const FSTUR = {"i'rob":'i’rob', "so'z tanlash":'so‘z tanlash', "so'zlashuv":'so‘zlashuv'};
+const fsTur = t => FSTUR[t] || t || '';
+const fsDoc = () => (window.__KV && window.__KV.fasih) || null;
+const fsQn = id => { const m = /^(.+)\/(\d)$/.exec(id || ''); return m ? `${m[1]} · ${m[2]}-savol` : (id === 'erkin' ? 'Erkin mavzu' : (id || '')); };
+const fsWhen = at => { const t = new Date(at); return `${fmtDate(`${t.getFullYear()}-${pad2(t.getMonth() + 1)}-${pad2(t.getDate())}`)}, ${pad2(t.getHours())}:${pad2(t.getMinutes())}`; };
+const fsCut = (s, n) => { s = String(s || '').trim(); if (s.length <= n) return s; s = s.slice(0, n); return s.slice(0, s.lastIndexOf(' ')).replace(/[,.;:]+$/, '') + '…'; };
+function fsMark(t, xs){                             // aytilgan matnda xatolar: qizil to‘lqin chiziq + raqam (avval aniq, bo‘lmasa harakatsiz qidiruv)
+  const H = /[ً-ٰٟـ]/, seg = [], free = (a, b) => !seg.some(g => a < g[1] && b > g[0]);
+  let S = '', M = []; for (let i = 0; i < t.length; i++) if (!H.test(t[i])) { S += t[i]; M.push(i); }
+  xs.forEach((x, i) => {
+    const w = String(x.eshitildi || '').trim(); if (!w) return;
+    for (let a = t.indexOf(w); a >= 0; a = t.indexOf(w, a + 1)) if (free(a, a + w.length)) { seg.push([a, a + w.length, i + 1]); return; }
+    const ws = [...w].filter(c => !H.test(c)).join(''); if (!ws) return;
+    for (let a = S.indexOf(ws); a >= 0; a = S.indexOf(ws, a + 1)) { const st = M[a]; let en = M[a + ws.length - 1] + 1; while (en < t.length && H.test(t[en])) en++; if (free(st, en)) { seg.push([st, en, i + 1]); return; } }
+  });
+  seg.sort((a, b) => a[0] - b[0]);
+  let o = '', p = 0; seg.forEach(([a, b, n]) => { o += esc(t.slice(p, a)) + `<span class="fs-err">${esc(t.slice(a, b))}<sup>${n}</sup></span>`; p = b; });
+  return o + esc(t.slice(p));
+}
+function fsPick(){                                   // bugungi rejadagi variant (Muhodasa) birinchi; yaqinda berilganlar takrorlanmaydi
+  const rec = (fsDoc() || {}).rec || [], SEC = [30, 30, 45, 45, 60, 60], all = [], sp = (DY(todayIdx()) || {}).sp;
+  const add = (v, pri) => ((v && v.q) || []).forEach((x, j) => { if (x && x.s) all.push({id:`${v.id}/${j + 1}`, s:x.s, sec:x.sec || SEC[j] || 45, lv:x.lv || '', pri}); });
+  if (sp && MED.speak && MED.speak[sp.b]) add(MED.speak[sp.b][sp.n - 1], 1);
+  ['s100', 'sm'].forEach(b => ((MED.speak && MED.speak[b]) || []).forEach(v => add(v, 0)));
+  const free = all.filter(x => !rec.includes(x.id)), p1 = free.filter(x => x.pri), pool = free.length ? free : all;
+  const q = p1[0] || pool[Math.floor(Math.random() * pool.length)];
+  return q ? {id:q.id, s:q.s, sec:q.sec, lv:q.lv} : null;
+}
+let FSBUSY = false, FSAT = 0;
+async function fsSend(q){                            // savol bot chatiga ketadi (tanal-api «fasih»), ilova yopiladi — javob ovozli xabar bilan
+  if (!q || !window.__API || FSBUSY) return; FSBUSY = true;
+  try {
+    await window.__API('fasih', {q});
+    toast('Savol bot chatiga yuborildi — 60 soniya tayyorlanib, ovozli xabar bilan javob bering.');
+    const W = window.Telegram && window.Telegram.WebApp; setTimeout(() => { try { if (W && W.close) W.close(); } catch(e) {} }, 1200);
+  } catch(e) { toast('Yuborilmadi — internetni tekshiring yoki botga /fasih deb yozing.'); }
+  FSBUSY = false;
+}
+function fsFetch(){                                  // karta ochilganda — botning yangi natijasi
+  if (!window.__API || Date.now() - FSAT < 15000) return; FSAT = Date.now();
+  window.__API('get', {keys:['fasih']}).then(j => { const f = j && j.kv && j.kv.fasih; if (!f || !window.__KV || (f.ts || 0) === ((window.__KV.fasih || {}).ts || 0)) return; window.__KV.fasih = f; if (view === 'fasih') renderFasih(); }).catch(() => {});
+}
+function renderFasih(){
+  const v = $('#view'), back = '<button type="button" class="btn alt sm exback" id="exBack">← Fasih</button>';
+  const head = (s, ball) => `<div class="fs-hd"><div><div class="t">Fasih · gapirish</div><div class="s">${s}</div></div>${ball !== undefined ? `<div class="fs-ball">${ball}<small>/25</small></div>` : exIco('mic')}</div>`;
+  if (!window.__API) {                               // claude.ai: bot yo‘q
+    v.innerHTML = `${back}<section class="blk"><h3>${exIco('mic')}Fasih — ovozli tahlil</h3><p style="margin:6px 0">Fasih Telegram’da ishlaydi: <b>@Tanalchi_bot</b> ga <b>/fasih</b> deb yozing — bot imtihon savolini beradi, siz 60 soniya tayyorlanib ovozli xabar bilan javob berasiz. Fasih eshitib, xatolarni «siz dedingiz → to‘g‘risi» shaklida ko‘rsatadi.</p><p class="note" style="margin:0">Natija kartasi va tarix — Telegram mini ilovasida: Ekspertlar → Fasih.</p></section>`;
+    $('#exBack').onclick = () => openEx('fasih'); return;
+  }
+  fsFetch();
+  const doc = fsDoc() || {}, r = doc.last, H = (doc.hist || []).slice(-10).reverse();
+  const hist = H.length ? `<div class="fs-card"><div class="lb">Tarix</div>${H.map(h => `<div class="fs-hi"><span>${esc(fmtDate(h.d || '2026-01-01'))}</span><span>${esc(fsQn(h.id))}</span><b>${h.jami}/25</b>${h.top && h.top[0] ? `<small class="fs-pair"><bdi dir="rtl" class="old">${esc(h.top[0][0])}</bdi><span class="arr">→</span><bdi dir="rtl" class="new">${esc(h.top[0][1])}</bdi></small>` : ''}</div>`).join('')}</div>` : '';
+  if (!r) {
+    v.innerHTML = `${back}<div class="fs">${head('Hali tahlil yo‘q')}
+      <div class="fs-card"><div class="lb">Qanday ishlaydi</div><ol class="fs-ol"><li>Pastdagi tugma yoki botga <b>/fasih</b> — imtihon savoli keladi.</li><li>60 soniya tayyorlaning.</li><li>Ovozli xabar bilan javob bering — Fasih eshitib, xatolarni topadi.</li></ol></div>
+      <div class="cta fs-act"><button type="button" class="btn cta1" id="fsNew">${exIco('send')}Savol olish</button></div>${hist}</div>`;
+    $('#exBack').onclick = () => openEx('fasih'); $('#fsNew').onclick = () => fsSend(fsPick()); return;
+  }
+  const xs = r.xatolar || [], top = r.top || [], b = r.ball || {}, c = r.cmp;
+  const kart = i => `<div class="fs-xk"><div class="n">${i + 1}</div><div class="b"><div class="fs-pair"><bdi dir="rtl" class="old">${esc(xs[i].eshitildi)}</bdi><span class="arr">→</span><bdi dir="rtl" class="new">${esc(xs[i].togri)}</bdi></div>`
+    + `<div class="fs-why">${esc(fsTur(xs[i].tur))} · ${esc(fsCut(xs[i].qisqa || xs[i].sabab, 80))}</div></div></div>`;
+  const full = (x, i) => `<div class="fs-xk"><div class="n">${i + 1}</div><div class="b"><div class="fs-pair"><bdi dir="rtl" class="old">${esc(x.eshitildi)}</bdi><span class="arr">→</span><bdi dir="rtl" class="new">${esc(x.togri)}</bdi></div>`
+    + `<div class="fs-why">${esc(fsTur(x.tur))} · ${AW(esc(x.sabab || x.qisqa))}${x.qoida ? `<br><b>Zayd:</b> ${esc(x.qoida)}` : ''}</div></div></div>`;
+  const dl = c ? r.jami - c.was : 0;
+  v.innerHTML = `${back}<div class="fs">${head(`${r.dur} s · ${xs.length} ta xato · ${esc(fsWhen(r.at))}`, r.jami)}
+    ${c ? `<div class="fs-cmp"><div class="lb">Qayta urinish</div><b>${c.was} → ${r.jami} <small>${dl > 0 ? '+' + dl : dl < 0 ? dl : 'o‘zgarmadi'}</small></b><span>Tuzatildi ${c.fix.length} · qoldi ${c.left.length} · aytilmadi ${c.gone}</span>${c.fix.length ? `<div class="fs-fix">${c.fix.map(p => `<bdi dir="rtl" class="ar">${esc(p[1])}</bdi>`).join('')}</div>` : ''}</div>` : ''}
+    <div class="fs-card"><div class="lb">Siz aytdingiz</div><div class="fs-tr" lang="ar">${fsMark(r.eshitildi || '', xs)}</div></div>
+    ${xs.length ? `<div class="fs-card"><div class="lb">Eng muhim ${top.length} ta xato</div>${top.map(kart).join('')}${xs.length > top.length ? `<div class="fs-why" style="margin-top:6px">+ yana ${xs.length - top.length} ta — «Batafsil» da</div>` : ''}</div>` : `<div class="fs-card"><div class="lb">Xato topilmadi</div><div class="fs-why">Fasih ishonchli xato eshitmadi.</div></div>`}
+    <div class="fs-card">${FSK5.map(([k, n]) => `<div class="fs-k"><span>${n}</span><i style="width:${(+b[k] || 0) * 20}%"></i><b>${b[k] ?? '?'}</b></div>`).join('')}</div>
+    ${r.maslahat ? `<div class="fs-tip"><b>Keyingi urinishda:</b> ${AW(esc(r.maslahat))}</div>` : ''}
+    <details class="fs-more"><summary>Batafsil${xs.length ? ` — barcha xatolar (${xs.length})` : ''}${exIco('chev')}</summary><div class="fs-why" style="margin:8px 0">Savol: <bdi dir="rtl" class="ar">${esc((r.q || {}).s)}</bdi></div>${xs.map(full).join('')}
+      ${r.ravonlik ? `<p class="fs-why"><b>Ravonlik:</b> ${AW(esc(r.ravonlik))}</p>` : ''}${r.mazmun ? `<p class="fs-why"><b>Mazmun:</b> ${AW(esc(r.mazmun))}</p>` : ''}</details>
+    ${r.namuna ? `<details class="fs-more"><summary>Namunaviy javob (C2)${exIco('chev')}</summary><div class="fs-nm" lang="ar">${esc(r.namuna)}</div>${(r.iboralar || []).length ? `<div class="lb">Foydali iboralar</div><ul class="fs-ib">${r.iboralar.map(s => `<li>${AW(esc(s))}</li>`).join('')}</ul>` : ''}</details>` : ''}
+    <div class="cta fs-act"><button type="button" class="btn cta1" id="fsRe">${exIco('mic')}Qayta aytish</button><button type="button" class="btn alt" id="fsNew">${exIco('send')}Yangi savol</button></div>
+    <p class="fs-ft">Tugma savolni bot chatiga yuboradi — javobni ovozli xabar bilan bering.</p>
+    ${hist}</div>`;
+  $('#exBack').onclick = () => openEx('fasih');
+  $('#fsRe').onclick = () => fsSend(r.q && /\/\d$/.test(r.q.id) ? r.q : fsPick());
+  $('#fsNew').onclick = () => fsSend(fsPick());
+  paintAr();
+}
 /* ekspert bilan suhbat: claude.ai’da — ilovaning Claude’i; Telegram’da — tanal-api (API kaliti bo‘lsa) */
 const EXSUG = {
   hokim:['Prognozimni qanday oshiraman?', 'Bu haftaga vaqtni qanday taqsimlay?', 'Qaysi bo‘limga ko‘proq e’tibor beray?'],
@@ -3326,7 +3454,7 @@ function exAskOpen(id){
 
 /* ---------- ask Claude (every section) ---------- */
 const ASK = {turns:[], busy:false, ctl:null, err:'', ex:''};
-const VNAME = {ekspert:'Ekspertlar', exroom:'Ekspert', today:'Bugun', plan:'Reja', rules:'Qoidalar', quiz:'Mashq', write:'Yozish', read:'O‘qish', listen:'Eshitish', speak:'Muhodasa', vocab:'Lug‘at', wrong:'Xatolarim', stats:'Natijalar', mock:'Mock'};
+const VNAME = {ekspert:'Ekspertlar', exroom:'Ekspert', fasih:'Fasih', today:'Bugun', plan:'Reja', rules:'Qoidalar', quiz:'Mashq', write:'Yozish', read:'O‘qish', listen:'Eshitish', speak:'Muhodasa', vocab:'Lug‘at', wrong:'Xatolarim', stats:'Natijalar', mock:'Mock'};
 const ASK_SUG = {
   today:['Bugungi rejani qanday tartibda bajaray?', 'Vaqtim kam — bugun nimaga ustuvorlik beray?'],
   plan:['Reja bo‘yicha qayerdaman, nimaga e’tibor beray?', 'Sinov kunlariga qanday tayyorlanay?'],
@@ -3465,6 +3593,7 @@ const IC = {
   rules: SVG('<path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/>'),
   file: SVG('<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M16 13H8"/><path d="M16 17H8"/><path d="M10 9H8"/>'),
   cal: SVG('<path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/>'),
+  mic: SVG('<path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/>'),
   sliders: SVG('<path d="M4 21v-7"/><path d="M4 10V3"/><path d="M12 21v-9"/><path d="M12 8V3"/><path d="M20 21v-5"/><path d="M20 12V3"/><path d="M2 14h4"/><path d="M10 8h4"/><path d="M18 16h4"/>')
 };
 let CLF = null;                                   // Claude markazida ajratiladigan vazifa: write | read | speak | mock
@@ -3526,6 +3655,7 @@ function renderMashq(){
     ${OFF.read && OFF.read.length ? `<button type="button" class="rowbtn" id="mOff"><span>${IC.file}Rasmiy o‘qish namunasi · 3 × 6 savol</span>${IC.right}</button>` : ''}
     ${rimgs.length ? `<div class="sec">O‘qish mocklari — mock kunlari uchun</div><div class="list">${rimgs.map(x => { const r = dayDoc('rx' + x.id.toLowerCase()); return `<button type="button" class="li" data-rimg="${esc(x.id)}"><span class="t"><b>${esc(x.id)} · 18 savol</b><span>${r && r.sub ? 'Natija: ' + r.score + '/' + r.n : esc(x.t || x.src || '')}</span></span>${IC.right}</button>`; }).join('')}</div>` : ''}
     <button type="button" class="rowbtn" id="mTyp"><span>${IC.sliders}Arabcha terish testi (3 daqiqa)</span>${IC.right}</button>
+    <button type="button" class="rowbtn" id="mFs"><span>${IC.mic}Fasih · ovozli gapirish tahlili${fsDoc() && fsDoc().last ? ' · oxirgi ' + fsDoc().last.jami + '/25' : ''}</span>${IC.right}</button>
     <div class="sec">Claude bilan · claude.ai’da ochiladi</div>
     <div class="list">
       <button type="button" class="li" data-cl="write"><span class="t"><b>Yozish · ${wl.length ? wl.map(w => w.n).join('/') + ' so‘z' : '—'}</b>${wsub}</span>${IC.ext}</button>
@@ -3542,6 +3672,7 @@ function renderMashq(){
   const mo = $('#mOff'); if (mo) mo.onclick = () => openOffRead();
   $('#mRt').onclick = () => { readDay = d; readOff = 'tm'; setView('read'); };
   $('#mTyp').onclick = () => navTo('typing');
+  $('#mFs').onclick = () => navTo('fasih');
   $('#view').querySelectorAll('[data-rimg]').forEach(b => b.onclick = () => { readDay = d; readOff = b.dataset.rimg; setView('read'); });
   $('#view').querySelectorAll('[data-cl]').forEach(b => b.onclick = () => openClaude(b.dataset.cl));
 }
@@ -3556,7 +3687,8 @@ function renderClaude(){
     const what = a[0] === 't4r' ? 'Claude matn va savollar tuzadi: vaqt bilan o‘qing, javob bering, yangi so‘zlarni lug‘atga qo‘shing. Sarf testi esa shu ilovada — «Bugun» bo‘limida.' : t.what;
     return `<section class="ccard ${CLF === a[1] ? 'focus' : ''} ${dn ? 'done' : ''}" id="cc_${a[0]}"><div class="tm">${esc(t.tm)}</div><h3>${title}</h3><div class="what">${what}</div>
       <div class="cta"><button type="button" class="btn ${dn ? 'alt' : 'cta1'}" data-open="${a[1]}" data-tid="${t.id}">${IC.ext}claude.ai’da ochish</button>
-      <button type="button" class="btn alt" data-done="${a[0]}" aria-pressed="${dn}">${dn ? IC.check + 'Bajarildi' : 'Bajarildi deb belgilash'}</button></div></section>`;
+      <button type="button" class="btn alt" data-done="${a[0]}" aria-pressed="${dn}">${dn ? IC.check + 'Bajarildi' : 'Bajarildi deb belgilash'}</button>
+      ${a[1] === 'speak' ? `<button type="button" class="btn alt" data-fs="1">${IC.mic}Fasih bilan — ovozli javob</button>` : ''}</div></section>`;
   };
   $('#view').innerHTML = `<div class="hub-h"><h1>Claude bilan</h1><div class="tbar"></div><p>Bu vazifalarni claude.ai’dagi ilovada Claude tekshiradi va baholaydi. Tugatgach, shu yerda «Bajarildi»ni bosing — bot buni ko‘radi.</p></div>
     ${d !== ti ? `<p class="hint">${d}-kun ko‘rsatilmoqda · <button type="button" class="btn alt" id="clToday" style="min-height:36px;padding:4px 12px">Bugunga qaytish</button></p>` : ''}
@@ -3569,6 +3701,7 @@ function renderClaude(){
   $('#view').querySelectorAll('[data-open]').forEach(b => b.onclick = () => { if (b.dataset.tid) markStart(d, b.dataset.tid); openClaude(b.dataset.open); });
   $('#view').querySelectorAll('[data-cl]').forEach(b => b.onclick = () => openClaude(b.dataset.cl));
   $('#view').querySelectorAll('[data-done]').forEach(b => b.onclick = () => { const id = b.dataset.done; markTask(d, id, !isDoneRaw(d, id)); renderClaude(); });
+  $('#view').querySelectorAll('[data-fs]').forEach(b => b.onclick = () => fsSend(fsPick()));   // Fasih: bugungi variantdan savol — bot chatiga
   const ct = $('#clToday'); if (ct) ct.onclick = () => { selDay = ti; renderClaude(); };
   const f = CLF && $('#view .ccard.focus'); if (f) setTimeout(() => f.scrollIntoView({block:'center'}), 30);
   paintAr();
@@ -3597,18 +3730,19 @@ const TOPV = new Set(['today', 'mashq', 'ekspert', 'natija']);
 let HOME = 'today';
 function miniAfterView(v){
   if (TOPV.has(v)) HOME = v;
-  const g = v === 'exroom' || v === 'claude' ? 'ekspert' : HOME;
+  const g = v === 'exroom' || v === 'claude' || v === 'fasih' ? 'ekspert' : HOME;
   document.querySelectorAll('#bnav button').forEach(b => b.setAttribute('aria-current', b.dataset.b === g));
   if (!TG) return;
   try { if (TOPV.has(v)) TG.BackButton.hide(); else TG.BackButton.show(); } catch(e) {}
-  if (v === 'exroom' || v === 'claude') HOME = 'ekspert';
+  if (v === 'exroom' || v === 'claude' || v === 'fasih') HOME = 'ekspert';
   try { if (v === 'quiz' && run) TG.enableClosingConfirmation(); else TG.disableClosingConfirmation(); } catch(e) {}
 }
 async function miniRefresh(){
   if (!DB || !window.__API) return;
   try {
-    const r = await window.__API('get', {keys:['plan', 'botdone']}); if (!r || !r.kv) return;
+    const r = await window.__API('get', {keys:['plan', 'botdone', 'fasih']}); if (!r || !r.kv) return;
     let ch = false; const rp = r.kv.plan;
+    if (r.kv.fasih && (r.kv.fasih.ts || 0) !== ((KVC.fasih || {}).ts || 0)) { KVC.fasih = r.kv.fasih; if (window.__KV) window.__KV.fasih = r.kv.fasih; if (view === 'fasih') renderFasih(); }   // Fasih: botning yangi natijasi
     if (rp && (rp.ts || 0) > (PS.ts || 0)) { KVC.plan = rp; PS = Object.assign({done:{}, diary:{}}, JSON.parse(JSON.stringify(rp))); lsSet('plan', PS); ch = true; }
     if (r.kv.botdone) { KVC.botdone = r.kv.botdone; if (mergeBot(r.kv.botdone)) ch = true; }
     if (ch && (TOPV.has(view) || view === 'plan')) render();
@@ -3624,7 +3758,7 @@ function miniGo(go){
     return setView('today');
   }
   if (/^ex[a-z]{1,6}$/.test(go) && EXS[go.slice(2)]) return openEx(go.slice(2));
-  if (['mashq', 'claude', 'natija', 'vocab', 'wrong', 'listen', 'quiz', 'plan', 'ekspert'].includes(go)) return navTo(go);
+  if (['mashq', 'claude', 'natija', 'vocab', 'wrong', 'listen', 'quiz', 'plan', 'ekspert', 'fasih'].includes(go)) return navTo(go);
 }
 { const sr = startRun, fi = finish;                // test boshlanganda/tugaganda — yopishni tasdiqlash
   startRun = function(){ const r = sr.apply(null, arguments); miniAfterView(view); return r; };
@@ -3652,7 +3786,7 @@ function miniStart(){
 
 /* ---------- views ---------- */
 const SIDE = ['rules', 'quiz'];
-const GROUP = {today:'today', mock:'today', quiz:'quiz', write:'ekspert', read:'ekspert', listen:'ekspert', speak:'ekspert', ekspert:'ekspert', exroom:'ekspert', vocab:'vocab', plan:'more', rules:'more', wrong:'more', stats:'more', typing:'more'};
+const GROUP = {today:'today', mock:'today', quiz:'quiz', write:'ekspert', read:'ekspert', listen:'ekspert', speak:'ekspert', ekspert:'ekspert', exroom:'ekspert', fasih:'ekspert', vocab:'vocab', plan:'more', rules:'more', wrong:'more', stats:'more', typing:'more'};
 const SHEETS = {
   more:[['plan', 'Reja'], ['rules', 'Qoidalar'], ['wrong', 'Xatolarim'], ['write', 'Yozish'], ['read', 'O‘qish'], ['listen', 'Eshitish'], ['speak', 'Muhodasa'], ['typing', 'Terish testi'], ['stats', 'Natijalar']]
 };
@@ -3675,6 +3809,7 @@ function render(){
   else if (view === 'typing') renderTyping();
   else if (view === 'ekspert') renderKengash();
   else if (view === 'exroom') renderExRoom();
+  else if (view === 'fasih') renderFasih();
 }
 function setView(v, quiet){
   if (v === 'write' || v === 'speak' || (v === 'read' && !readOff)) { CLF = v; v = 'claude'; }
